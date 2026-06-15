@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCC AI Governance Readiness Scorecard — The Governance Gap</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F5F5F0; color: #2D2D2D; padding: 2rem 1rem; }
+  .container { max-width: 720px; margin: 0 auto; }
+  .header { background: #0F6E56; border-radius: 12px; padding: 2rem; margin-bottom: 1.25rem; text-align: center; }
+  .header h1 { font-size: 24px; font-weight: 600; color: white; margin-bottom: 6px; }
+  .header p { font-size: 14px; color: #9FE1CB; }
+  .intro { background: white; border: 1px solid #D3D1C7; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; font-size: 14px; color: #555550; line-height: 1.6; }
+  .intro strong { color: #0F6E56; }
+  .dims-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.25rem; }
+  .dim-card { background: white; border: 1px solid #D3D1C7; border-radius: 12px; padding: 1rem; }
+  .dim-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .dim-badge { width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: white; flex-shrink: 0; }
+  .dim-info h3 { font-size: 15px; font-weight: 600; color: #2D2D2D; margin-bottom: 3px; }
+  .dim-info p { font-size: 12px; color: #787870; line-height: 1.4; }
+  .slider-row { display: flex; align-items: center; gap: 12px; }
+  .slider-row input[type=range] { flex: 1; height: 6px; -webkit-appearance: none; background: #D3D1C7; border-radius: 3px; outline: none; cursor: pointer; }
+  .slider-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; }
+  .score-chip { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 6px; min-width: 90px; text-align: center; white-space: nowrap; }
+  .results { background: white; border: 1px solid #D3D1C7; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .results-title { font-size: 15px; font-weight: 600; color: #2D2D2D; margin-bottom: 1rem; }
+  .total-display { text-align: center; margin-bottom: 1rem; }
+  .total-num { font-size: 48px; font-weight: 600; color: #1D9E75; line-height: 1; }
+  .total-denom { font-size: 18px; color: #787870; }
+  .verdict-badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 8px; margin-top: 8px; }
+  .bar-section { margin-top: 1rem; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-code { font-size: 12px; font-weight: 600; color: #787870; width: 24px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 10px; background: #E8E8E4; border-radius: 5px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 5px; transition: width 0.3s ease; }
+  .bar-val { font-size: 12px; font-weight: 600; width: 14px; flex-shrink: 0; color: #2D2D2D; }
+  .insights { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  .insight-card { background: white; border: 1px solid #D3D1C7; border-radius: 12px; padding: 1rem; }
+  .insight-val { font-size: 20px; font-weight: 600; color: #1D9E75; margin-bottom: 4px; }
+  .insight-label { font-size: 12px; color: #787870; line-height: 1.4; }
+  .research { background: #E1F5EE; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .research h3 { font-size: 14px; font-weight: 600; color: #0F6E56; margin-bottom: 8px; }
+  .research p { font-size: 13px; color: #0F6E56; line-height: 1.6; }
+  .footer { background: #0F6E56; border-radius: 12px; padding: 1.5rem; text-align: center; }
+  .footer-brand { font-size: 18px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .footer-sub { font-size: 13px; color: #9FE1CB; line-height: 1.6; }
+  .key-row { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .key-item { flex: 1; text-align: center; padding: 8px 4px; border-radius: 8px; }
+  .key-num { font-size: 16px; font-weight: 600; }
+  .key-name { font-size: 11px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>GCC AI Governance Readiness Scorecard</h1>
+    <p>Five dimensions every Gulf institution must address — rate your institution and see your score</p>
+  </div>
+
+  <div class="intro">
+    <p>Most GCC universities have an AI policy. Almost none have an AI governance framework. That distinction is not semantic. <strong>A policy tells people what they can and cannot do. A framework tells an institution what it is building — and who is accountable when it goes wrong.</strong></p>
+    <br>
+    <p>Use the sliders below to rate your institution across five governance dimensions. Your readiness score updates live.</p>
+  </div>
+
+  <div class="key-row">
+    <div class="key-item" style="background:#FCEBEB;"><div class="key-num" style="color:#A32D2D;">1</div><div class="key-name" style="color:#A32D2D;">Absent</div></div>
+    <div class="key-item" style="background:#FAEEDA;"><div class="key-num" style="color:#854F0B;">2</div><div class="key-name" style="color:#854F0B;">Emerging</div></div>
+    <div class="key-item" style="background:#E1F5EE;"><div class="key-num" style="color:#0F6E56;">3</div><div class="key-name" style="color:#0F6E56;">Developing</div></div>
+    <div class="key-item" style="background:#E1F5EE;"><div class="key-num" style="color:#085041;">4</div><div class="key-name" style="color:#085041;">Embedded</div></div>
+  </div>
+
+  <div class="dims-wrap" id="dimsWrap"></div>
+
+  <div class="results">
+    <p class="results-title">Your governance profile</p>
+    <div class="total-display">
+      <span class="total-num" id="totalNum">7</span><span class="total-denom"> / 20</span>
+      <br>
+      <span class="verdict-badge" id="verdictBadge"></span>
+    </div>
+    <div class="bar-section" id="barSection"></div>
+  </div>
+
+  <div class="insights">
+    <div class="insight-card">
+      <div class="insight-val" id="weakestVal">—</div>
+      <div class="insight-label">Most underdeveloped — highest priority for action</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-val" id="strongestVal">—</div>
+      <div class="insight-label">Strongest dimension — build your governance case from here</div>
+    </div>
+  </div>
+
+  <div class="research">
+    <h3>From the research (Eurasian Business Review, Springer Nature, Scopus Q1)</h3>
+    <p>34% of Saudi female university students were uncertain whether AI could help them identify business opportunities — not opposed, not unfamiliar, <em>uncertain</em>. Only 5% associated AI with automation. The rest named innovation, idea generation, and strategic thinking. Students already understand what AI is for. Institutions have not designed in response.</p>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">The Governance Gap</div>
+    <div class="footer-sub">
+      Bilingual English-Arabic AI governance research series<br>
+      Dr. Nicole Van Waldron-Elmasry, Ed.D. · Prince Mohammad bin Fahd University<br>
+      ORCID: 0000-0001-7203-0119 · linkedin.com/in/nicole-van-waldron
+    </div>
+  </div>
+
+</div>
+
+<script>
+const dims = [
+  { code: "D1", name: "Policy architecture", question: "Does your institution have a governance framework, or just a policy document?", val: 1 },
+  { code: "D2", name: "Faculty digital literacy", question: "Are faculty equipped to govern AI in the classroom, not just use it?", val: 1 },
+  { code: "D3", name: "Student data protection", question: "Are data sovereignty and privacy protocols embedded in AI deployment?", val: 2 },
+  { code: "D4", name: "Pedagogical integration", question: "Is AI embedded in curriculum design, or bolted onto existing structures?", val: 1 },
+  { code: "D5", name: "Accountability & oversight", question: "Who is responsible when AI causes harm — and is it documented?", val: 1 },
+];
+
+const scoreColors = { 1: "#E24B4A", 2: "#EF9F27", 3: "#1D9E75", 4: "#085041" };
+const scoreBg = { 1: "#FCEBEB", 2: "#FAEEDA", 3: "#E1F5EE", 4: "#E1F5EE" };
+const scoreLabels = { 1: "Absent", 2: "Emerging", 3: "Developing", 4: "Embedded" };
+
+function getVerdict(t) {
+  if (t <= 8) return { label: "Critical — governance architecture largely absent", bg: "#FCEBEB", color: "#A32D2D" };
+  if (t <= 12) return { label: "Emerging — foundational work needed", bg: "#FAEEDA", color: "#854F0B" };
+  if (t <= 16) return { label: "Developing — strong progress, gaps remain", bg: "#E1F5EE", color: "#0F6E56" };
+  return { label: "Embedded — governance architecture is operational", bg: "#E1F5EE", color: "#085041" };
+}
+
+function render() {
+  const wrap = document.getElementById('dimsWrap');
+  wrap.innerHTML = '';
+  dims.forEach((d, i) => {
+    const col = scoreColors[d.val];
+    const bg = scoreBg[d.val];
+    const lbl = scoreLabels[d.val];
+    const card = document.createElement('div');
+    card.className = 'dim-card';
+    card.innerHTML = `
+      <div class="dim-top">
+        <div class="dim-badge" style="background:${col};">${d.code}</div>
+        <div class="dim-info">
+          <h3>${d.name}</h3>
+          <p>${d.question}</p>
+        </div>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="1" max="4" step="1" value="${d.val}" data-idx="${i}"
+          style="accent-color:${col};" />
+        <span class="score-chip" style="background:${bg}; color:${col};">${d.val} — ${lbl}</span>
+      </div>
+    `;
+    card.querySelector('input').addEventListener('input', function() {
+      dims[i].val = parseInt(this.value);
+      render();
+    });
+    wrap.appendChild(card);
+  });
+
+  const total = dims.reduce((s, d) => s + d.val, 0);
+  document.getElementById('totalNum').textContent = total;
+  document.getElementById('totalNum').style.color = scoreColors[Math.round(total/5)] || '#1D9E75';
+
+  const v = getVerdict(total);
+  const vb = document.getElementById('verdictBadge');
+  vb.textContent = v.label;
+  vb.style.background = v.bg;
+  vb.style.color = v.color;
+
+  const bars = document.getElementById('barSection');
+  bars.innerHTML = dims.map(d => `
+    <div class="bar-row">
+      <span class="bar-code">${d.code}</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${Math.round(d.val/4*100)}%; background:${scoreColors[d.val]};"></div>
+      </div>
+      <span class="bar-val">${d.val}</span>
+    </div>
+  `).join('');
+
+  const minV = Math.min(...dims.map(d => d.val));
+  const maxV = Math.max(...dims.map(d => d.val));
+  document.getElementById('weakestVal').textContent = dims.filter(d => d.val === minV).map(d => d.code).join(', ');
+  document.getElementById('strongestVal').textContent = dims.filter(d => d.val === maxV).map(d => d.code).join(', ');
+}
+
+render();
+</script>
+</body>
+</html>
